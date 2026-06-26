@@ -1,0 +1,74 @@
+{
+  "project": "php-project",
+  "created": "2026-06-25T09:14:53.714070",
+  "last_modified": "2026-06-26T09:58:23.364303",
+  "changes": {
+    "added": [
+      {
+        "id": "chg_20260625135728328",
+        "description": "Настроил окружение для того,  чтобы все запросы шли на один узел",
+        "timestamp": "2026-06-25T13:57:28.328812",
+        "author": null,
+        "status": "pending"
+      },
+      {
+        "id": "chg_20260625135804975",
+        "description": "Написал Router для обработки HTTP реквестов",
+        "timestamp": "2026-06-25T13:58:04.975699",
+        "author": null,
+        "status": "pending"
+      },
+      {
+        "id": "chg_20260625135905648",
+        "description": "Написал первый контроллер для отобрадения примера новостей",
+        "timestamp": "2026-06-25T13:59:05.648101",
+        "author": null,
+        "status": "pending"
+      },
+      {
+        "id": "chg_20260625135930452",
+        "description": "Написал View класс для отобраджения контента",
+        "timestamp": "2026-06-25T13:59:30.453110",
+        "author": null,
+        "status": "pending"
+      },
+      {
+        "id": "chg_20260626095555791",
+        "description": "Переписал логику подгрузки контента через Ajax",
+        "timestamp": "2026-06-26T09:55:55.791903",
+        "author": null,
+        "status": "pending"
+      },
+      {
+        "id": "chg_20260626095640247",
+        "description": "Написал класс Template для подгрузки карточек с ответом",
+        "timestamp": "2026-06-26T09:56:40.247908",
+        "author": null,
+        "status": "pending"
+      },
+      {
+        "id": "chg_20260626095724147",
+        "description": "Написал механизм для подгрузки кнопок для обновления контента",
+        "timestamp": "2026-06-26T09:57:24.147256",
+        "author": null,
+        "status": "pending"
+      }
+    ],
+    "changed": [
+      {
+        "id": "chg_20260626095823364",
+        "description": "Изменил шаблоны карточек",
+        "timestamp": "2026-06-26T09:58:23.364287",
+        "author": null,
+        "status": "pending"
+      }
+    ],
+    "deprecated": [],
+    "removed": [],
+    "fixed": [],
+    "security": []
+  },
+  "metadata": {
+    "total_changes": 8
+  }
+}
