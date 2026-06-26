@@ -1,7 +1,7 @@
 {
   "project": "php-project",
   "created": "2026-06-25T09:14:53.714070",
-  "last_modified": "2026-06-26T09:58:23.364303",
+  "last_modified": "2026-06-26T10:04:19.369262",
   "changes": {
     "added": [
       {
@@ -52,6 +52,13 @@
         "timestamp": "2026-06-26T09:57:24.147256",
         "author": null,
         "status": "pending"
+      },
+      {
+        "id": "chg_20260626100419369",
+        "description": "Добавил механизм кэширования",
+        "timestamp": "2026-06-26T10:04:19.369245",
+        "author": null,
+        "status": "pending"
       }
     ],
     "changed": [
@@ -69,6 +76,6 @@
     "security": []
   },
   "metadata": {
-    "total_changes": 8
+    "total_changes": 9
   }
 }

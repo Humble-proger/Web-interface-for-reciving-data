@@ -15,22 +15,26 @@ async function loadPage(page = null) {
         return;
     }
 
-    let uri = `/content?service=${typeService}`;
-    if (page !== null) {
-        uri += `&page=${page}`;
-    }
-
     try {
-        const responce = await fetch(uri);
+        const responce = await fetch('/content', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({
+                page: page !== null ? page : null,
+                service: typeService
+            })
+        });
 
         const data = await responce.json();
 
-        if (data.articles.length === 0) {
+        if (data.status === false || data.totalPages === 0) {
             resultContainer.innerHTML = '<div class="no-results">No results found.</div>';
             return;
         }
-        const html = await template.renderTemplateMany(typeService, data.articles);
-        console.log(html);
+        const html = await template.renderTemplateMany(typeService, data.data);
         resultContainer.innerHTML = html;
 
         updatePagination(data.totalPages, page || 1);

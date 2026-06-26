@@ -1,0 +1,40 @@
+<div class="forecast-item">
+    <div class="forecast-header">
+        <div class="forecast-city-date">
+            <h4>{{ city }}</h4>
+            <span class="forecast-date">{{ datetime }}</span>
+        </div>
+        <span class="forecast-condition">{{ conditions }}</span>
+    </div>
+    <div class="forecast-temp-row">
+        <span class="forecast-temp-max">↑ {{ tempmax }}°F</span>
+        <span class="forecast-temp-min">↓ {{ tempmin }}°F</span>
+        <span class="forecast-temp-avg">{{ temp }}°F</span>
+    </div>
+    <div class="forecast-details">
+        <div class="forecast-row">
+            <span class="forecast-label">💨 Wind</span>
+            <span class="forecast-value">{{ windspeed }} m/s, {{ winddir }}°</span>
+        </div>
+        <div class="forecast-row">
+            <span class="forecast-label">💧 Humidity</span>
+            <span class="forecast-value">{{ humidity }}%</span>
+        </div>
+        <div class="forecast-row">
+            <span class="forecast-label">☀️ UV Index</span>
+            <span class="forecast-value">{{ uvindex }}</span>
+        </div>
+        <div class="forecast-row">
+            <span class="forecast-label">🌅 Sunrise / Sunset</span>
+            <span class="forecast-value">{{ sunrise }} / {{ sunset }}</span>
+        </div>
+        <div class="forecast-row">
+            <span class="forecast-label">📈 Pressure</span>
+            <span class="forecast-value">{{ pressure }} hPa</span>
+        </div>
+        <div class="forecast-row description">
+            <span class="forecast-label">📝 Description</span>
+            <span class="forecast-value">{{ description }}</span>
+        </div>
+    </div>
+</div>

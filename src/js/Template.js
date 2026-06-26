@@ -23,7 +23,7 @@ export class Template {
     async renderTemplate(templateName, data) {
         let templateText = await this.loadTemplate(templateName);
         templateText = templateText.replace(/{{\s*(\w+)\s*}}/g, (match, key) => {
-            return data[key] || '';
+            return data[key] || 'Unknown';
         });
         return templateText;
     }
