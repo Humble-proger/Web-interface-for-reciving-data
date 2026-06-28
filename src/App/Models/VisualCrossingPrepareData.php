@@ -2,7 +2,10 @@
 
 namespace App\Models;
 
-class VisualCrossingPrepareData implements IValidateData 
+/**
+ * Preparing data for displaying information receiving from VisualCrossing
+ */
+final class VisualCrossingPrepareData implements IValidateServiceData 
 {
     public function prepare(mixed $convertData) : array 
     {

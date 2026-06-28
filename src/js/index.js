@@ -5,13 +5,22 @@ const selector = document.getElementById('selector-service');
 const resultContainer = document.getElementById('result-container');
 const paginationContainer = document.getElementById('pagination-container');
 const template = new Template();
+let currentService = '';
+let isLoad = false;
 
+/**
+ * Load content from APIs
+ * @param {int} page Current number of page
+ */
 async function loadPage(page = null) {
+    isLoad = true;
     resultContainer.innerHTML = '<div class="loading">Loading...</div>';
-    const typeService = selector.value;
+    paginationContainer.innerHTML = '';
+    const typeService = currentService;
 
     if (typeService.length === 0) {
         resultContainer.innerHTML = '<div class="error">Please select a service.</div>';
+        isLoad = false;
         return;
     }
 
@@ -43,8 +52,14 @@ async function loadPage(page = null) {
         console.error('Error fetching content:', error);
         resultContainer.innerHTML = '<div class="error">Error fetching content. Please try again later.</div>';
     }
+    finally {
+        isLoad = false;
+    }
 }
 
+/**
+ * Create buttons for pagination
+*/
 function updatePagination(totalPages, currentPage) {
     paginationContainer.innerHTML = '';
 
@@ -62,4 +77,9 @@ function updatePagination(totalPages, currentPage) {
     }
 }
 
-responseButton.addEventListener('click', async () => await loadPage());
+responseButton.addEventListener('click', async () => {
+    currentService = selector.value;
+    if (!isLoad) {
+        await loadPage();
+    }
+});

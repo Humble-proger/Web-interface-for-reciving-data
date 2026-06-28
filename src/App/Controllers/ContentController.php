@@ -2,19 +2,25 @@
 
 namespace App\Controllers;
 
-use App\Models\CacheRepository;
-use App\Models\CurlRequest;
-use App\Models\Env;
+use App\Cache\CacheContainer;
+use App\Core\CurlRequest;
+use App\Core\Env;
 use App\Models\ServiceData;
-use App\Models\ValidateData;
+use App\Core\DataValidator;
 
-class ContentController
+/**
+ * Loading information from APIs
+ */
+final class ContentController
 {
     private static ?ServiceData $validator = null;
 
-    public function getContent()
+    /**
+     * Get content from API
+     */
+    public function getContent() : void
     {
-        /*
+        // NOTE: Check headers
         if (empty($_SERVER['HTTP_X_REQUESTED_WITH']) || \strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) != 'xmlhttprequest') {
             \http_response_code(403);
             echo \json_encode([
@@ -25,13 +31,13 @@ class ContentController
             ]);
             exit;
         }
-            */
 
-        $input = \json_decode(file_get_contents('php://input'), true);
+        $input = \json_decode(\file_get_contents('php://input'), true);
 
+        // NOTE: Check inputs
         try {
-            $typeService = ValidateData::validateStringEnum($input['service'], 'service', true, array_keys(SERVICES));
-            $pageNumber = ValidateData::validateInt($input['page'] ?? null, 'page', false, 1);
+            $typeService = DataValidator::validateStringEnum($input['service'] ?? null, 'service', true, \array_keys(SERVICES));
+            $pageNumber = DataValidator::validateInt($input['page'] ?? null, 'page', false, 1);
         } catch (\Exception $error) {
             \http_response_code(400);
             echo \json_encode([
@@ -43,7 +49,9 @@ class ContentController
             exit;
         }
 
-        $typeService = ValidateData::sanitizeString($typeService, 80);
+        $typeService = DataValidator::sanitizeString($typeService, 80);
+
+        // NOTE: Set method preparation data
         $validator = SERVICES[$typeService]['validator'];
 
         if (self::$validator === null) {
@@ -53,7 +61,8 @@ class ContentController
         }
 
         if (!isset($pageNumber)) {
-            $result = CacheRepository::getCache()->get($typeService);
+            // NOTE: Try load cache
+            $result = CacheContainer::getCache()->get($typeService);
             if ($result === null) {
                 $result = json_decode(CurlRequest::sendGetRequest(SERVICES[$typeService]['url'], SERVICES[$typeService]['params']));
 
@@ -69,9 +78,11 @@ class ContentController
                 }
                 $result = self::$validator->prepare($result);
 
-                CacheRepository::getCache()->set($typeService, $result, SERVICES[$typeService]['ttl'] ?? 60);
+                // NOTE: Save cache
+                CacheContainer::getCache()->set($typeService, $result, SERVICES[$typeService]['ttl'] ?? 60);
             }
 
+            // NOTE: Pagination
             $countResultsPerPage = \min(\max(Env::get('COUNT_CARDS', 10), 1), 100);
             $totalResults =  \min($result['totalResults'], 100);
 
@@ -79,6 +90,7 @@ class ContentController
 
             $data = \array_slice($result['data'], 0, \min($totalResults, $countResultsPerPage));
 
+            // NOTE: Save API responce
             $_SESSION['service'] = $typeService;
             $_SESSION['apiResponce'] = $result;
             $_SESSION['totalPages'] = $totalPages;
@@ -94,6 +106,7 @@ class ContentController
             exit;
         }
 
+        // NOTE: If the page was specified
         if (!isset($_SESSION['apiResponce']) || !isset($_SESSION['service']) || $_SESSION['service'] != $typeService) {
             \http_response_code(404);
             echo \json_encode([

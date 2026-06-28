@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use App\Models\IValidateData;
-
-class GNewsPrepareData implements IValidateData
+/**
+ * Preparing data for displaying information receiving from GNews
+ */
+class GNewsPrepareData implements IValidateServiceData
 {
     public function isValid(mixed $convertData) : bool 
     {

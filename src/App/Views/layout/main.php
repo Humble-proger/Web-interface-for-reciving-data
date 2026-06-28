@@ -6,11 +6,11 @@
     <title>Test Web-interface for finding information</title>
     <link rel='stylesheet' href='/css/style.css'>
 </head>
-<body>
-    <?php include 'header.php'; ?>
-    <main>
-    <?= $content ?>
-    <script type="module" src='/js/index.js'></script>
-    </main>
-</body>
+    <body>
+        <?php include 'header.php'; ?>
+        <main>
+        <?= $content ?>
+        <script type="module" src='/js/index.js'></script>
+        </main>
+    </body>
 </html>

@@ -1,6 +1,9 @@
 {
   "name": "web/interface",
   "autoload": {
+    "files": [
+      "App/Config/ServiceConfig.php"
+    ],
     "psr-4": {
       "App\\": "App/"
     }

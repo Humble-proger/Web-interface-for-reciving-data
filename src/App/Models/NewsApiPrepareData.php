@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use App\Models\IValidateData;
-
-class NewsApiPrepareData implements IValidateData
+/**
+ * Preparing data for displaying information receiving from NewsAPI
+ */
+class NewsApiPrepareData implements IValidateServiceData
 {
     public function isValid(mixed $convertData) : bool 
     {

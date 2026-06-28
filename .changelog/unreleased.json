@@ -1,7 +1,7 @@
 {
   "project": "php-project",
   "created": "2026-06-25T09:14:53.714070",
-  "last_modified": "2026-06-26T10:04:19.369262",
+  "last_modified": "2026-06-28T15:58:47.700532",
   "changes": {
     "added": [
       {
@@ -59,6 +59,48 @@
         "timestamp": "2026-06-26T10:04:19.369245",
         "author": null,
         "status": "pending"
+      },
+      {
+        "id": "chg_20260628155258663",
+        "description": "Добавил комментарии",
+        "timestamp": "2026-06-28T15:52:58.664071",
+        "author": null,
+        "status": "pending"
+      },
+      {
+        "id": "chg_20260628155344654",
+        "description": "Добавил классы для обработки данных полученных от сервисов",
+        "timestamp": "2026-06-28T15:53:44.654161",
+        "author": null,
+        "status": "pending"
+      },
+      {
+        "id": "chg_20260628155432050",
+        "description": "Подключил сервисы погоды и новостей к сервису",
+        "timestamp": "2026-06-28T15:54:32.050905",
+        "author": null,
+        "status": "pending"
+      },
+      {
+        "id": "chg_20260628155517451",
+        "description": "Добавил проверку данных получаемых на сервер",
+        "timestamp": "2026-06-28T15:55:17.451414",
+        "author": null,
+        "status": "pending"
+      },
+      {
+        "id": "chg_20260628155657053",
+        "description": "Добавил настройку сервисов и первичную настройку в отдельный файл",
+        "timestamp": "2026-06-28T15:56:57.053579",
+        "author": null,
+        "status": "pending"
+      },
+      {
+        "id": "chg_20260628155847700",
+        "description": "Добавил заготовки для ответов сервисов",
+        "timestamp": "2026-06-28T15:58:47.700507",
+        "author": null,
+        "status": "pending"
       }
     ],
     "changed": [
@@ -76,6 +118,6 @@
     "security": []
   },
   "metadata": {
-    "total_changes": 9
+    "total_changes": 15
   }
 }

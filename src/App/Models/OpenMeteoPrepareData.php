@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use App\Models\IValidateData;
-
-class OpenMeteoPrepareData implements IValidateData 
+/**
+ * Preparing data for displaying information receiving from Open-Meteo
+ */
+class OpenMeteoPrepareData implements IValidateServiceData 
 {
     public function prepare(mixed $convertData) : array 
     {

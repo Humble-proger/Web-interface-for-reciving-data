@@ -2,12 +2,18 @@
 
 namespace App\Models;
 
-class ServiceData implements IValidateData
+/**
+ * Preparing data for displaying information receiving from APIs
+ */
+class ServiceData implements IValidateServiceData
 {
+    public function __construct(private IValidateServiceData $strategy) {}
 
-    public function __construct(private IValidateData $strategy) {}
-
-    public function setStrategy(IValidateData $newStrategy) : void
+    /**
+     * Set method for preparing data
+     * @param IValidateServiceData $newStrategy Class for prepare data
+     */
+    public function setStrategy(IValidateServiceData $newStrategy) : void
     {
         $this->strategy = $newStrategy;
     }
