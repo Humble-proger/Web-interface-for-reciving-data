@@ -87,19 +87,6 @@ final class Env
     }
     
     /**
-     * Get all environment variables
-     * @return array Array with all environment variables
-     */
-    public static function all(): array
-    {
-        if (!self::$loaded) {
-            self::load();
-        }
-        
-        return self::$variables;
-    }
-    
-    /**
      * Check if an environment variable is set
      * @param string $key The key of the environment variable
      * @return bool True if the variable is set, false otherwise

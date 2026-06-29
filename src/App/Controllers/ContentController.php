@@ -21,7 +21,7 @@ final class ContentController
     public function getContent() : void
     {
         // NOTE: Check headers
-        if (empty($_SERVER['HTTP_X_REQUESTED_WITH']) || \strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) != 'xmlhttprequest') {
+        if (\empty($_SERVER['HTTP_X_REQUESTED_WITH']) || \strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) != 'xmlhttprequest') {
             \http_response_code(403);
             echo \json_encode([
                 'status' => false,
@@ -90,9 +90,9 @@ final class ContentController
 
             $data = \array_slice($result['data'], 0, \min($totalResults, $countResultsPerPage));
 
-            // NOTE: Save API responce
+            // NOTE: Save API response
             $_SESSION['service'] = $typeService;
-            $_SESSION['apiResponce'] = $result;
+            $_SESSION['apiResponse'] = $result;
             $_SESSION['totalPages'] = $totalPages;
             $_SESSION['countResultsPerPage'] = $countResultsPerPage;
 
@@ -107,7 +107,7 @@ final class ContentController
         }
 
         // NOTE: If the page was specified
-        if (!isset($_SESSION['apiResponce']) || !isset($_SESSION['service']) || $_SESSION['service'] != $typeService) {
+        if (!isset($_SESSION['apiResponse']) || !isset($_SESSION['service']) || $_SESSION['service'] != $typeService) {
             \http_response_code(404);
             echo \json_encode([
                 'status' => false,
@@ -118,7 +118,7 @@ final class ContentController
             exit;
         }
 
-        $results = $_SESSION['apiResponce'];
+        $results = $_SESSION['apiResponse'];
         $totalResults = \min($results['totalResults'], 100);
 
         if (!isset($_SESSION['countResultsPerPage'])) {

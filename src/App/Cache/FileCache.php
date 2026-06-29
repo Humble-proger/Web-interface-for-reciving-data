@@ -128,19 +128,6 @@ final class FileCache
         }
     }
 
-    /**
-     * Delete by prefix
-     * @param string $prefix Prefix
-     * @return void
-     */
-    public function deleteByPrefix(string $prefix): void
-    {
-        $files = glob($this->cacheDir . '/' . md5($prefix) . '_*.cache');
-        foreach ($files as $file) {
-            unlink($file);
-        }
-    }
-
     private function getFilePath(string $key): string
     {
         return $this->cacheDir . '/' . md5($key) . '.cache';

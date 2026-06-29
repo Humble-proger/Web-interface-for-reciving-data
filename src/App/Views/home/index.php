@@ -7,7 +7,7 @@
             <option value="<?= htmlspecialchars($key) ?>"><?= htmlspecialchars($value) ?></option>
         <?php endforeach; ?>
     </select>
-    <button id="response-button" type="submit">Отправить</button>
+    <button id="response-button" type="submit">Send</button>
 </div>
 <div id="result-container"></div>
 <div id="pagination-container"></div>
