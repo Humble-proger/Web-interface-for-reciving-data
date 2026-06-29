@@ -20,7 +20,7 @@ final class CacheContainer
         return self::$_cache;
     }
 
-    private function __clone() {}
+    public function __wakeup() {}
 
-    private function __wakeup() {}
+    private function __clone() {}
 }
