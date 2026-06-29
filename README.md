@@ -11,16 +11,16 @@ In this project used AI to generate css file, finding API and for solving some p
 ## Screenshot
 
 ### Example News API
-![[screenshot\1.png]]
+![News API](https://github.com/Humble-proger/Web-interface-for-reciving-data/blob/main/screenshot/1.png)
 
 ### Example Open-Meteo
-![[screenshot\2.png]]
+![Open-Meteo](https://github.com/Humble-proger/Web-interface-for-reciving-data/blob/main/screenshot/2.png)
 
 ### Example Visual Crossing
-![[screenshot\3.png]]
+![Visual Crossing](https://github.com/Humble-proger/Web-interface-for-reciving-data/blob/main/screenshot/3.png)
 
 ### Example GNews
-![[screenshot\4.png]]
+![GNews](https://github.com/Humble-proger/Web-interface-for-reciving-data/blob/main/screenshot/4.png)
 
 ## How to install
 
